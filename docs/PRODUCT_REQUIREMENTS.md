@@ -1,0 +1,26 @@
+# OpsDIQ product requirements
+
+OpsDIQ is a standalone, local-first visual analytics workspace. A person with an unfamiliar spreadsheet should be able to inspect its quality, define a calculation, and compare multiple views without writing code or providing an API key. No feature depends on a fixed column name, template or industry.
+
+## Phase 1 acceptance matrix
+
+These are proposed release checks. Phase 0 supplies the harness only.
+
+| ID | User outcome | Evidence required |
+|---|---|---|
+| M1 | Browse or drop CSV or XLSX, choose a worksheet, confirm headers and see a preview | Import two unrelated schemas and a workbook with two sheets. Verify that the selected sheet determines the schema. Reject malformed and oversized files safely. |
+| M2 | Inspect dimensions, missing counts, duplicate candidates and column statistics. Override inferred types | Exercise number, category, date, datetime, boolean, identifier and free text. Preserve source bytes and leading zeros. Show failed conversions. |
+| M3 | Filter by the fields present | Search category checkboxes, select or clear all, enter numeric and date ranges, choose booleans, match identifiers or search text. Combine filters, remove one and reset. Verify filtered counts. |
+| M4 | Group and calculate without code | Select count, distinct count, sum, average, min, max and median. Name and preview row addition, subtraction, multiplication and division. Verify precision and units. Reject invalid combinations and report zero denominators. |
+| M5 | Compare independent charts | Select bar, line, pie, KPI and data table via checkboxes. Give each view its own fields, aggregation and title. Global and local filters update applicable views. Editing one leaves others intact. |
+| M6 | Trust the numbers | Check filtered derived values against hand-computed fixtures. Test nulls and duplicates. Show the input grain and row count. |
+| M7 | Work offline after setup | Run independent ingestion and analytics graph tests with no provider or tracking. Reproduce on a clean developer machine. |
+| M8 | Recover from errors | Test loading, empty, invalid and retry states, keyboard access, mobile width and safe handling of hostile labels. |
+
+## Experience and later scope
+
+Use progressive disclosure across upload, preview, filter panel, calculation builder, chart controls and dashboard canvas. Show counts and warnings near the affected result. Keep the optional assistant collapsible.
+
+Phase 2 adds saved version-specific dashboards, export, advanced sorting, Top N, series and date granularity. Add horizontal and stacked bars, donut, area, scatter, histogram, heatmap and pivot views. Extend calculations to conditional counts and sums, date differences, ratios, percentages, percentage change and running totals. Support explicit grouping, criteria, output format and decimal precision.
+
+Phase 3 adds optional recommendations, KPI and calculation suggestions, natural-language specifications, grounded trends, anomaly discussion and executive summaries. Require user review of interpreted requests. Separate verified facts from interpretation. Phase 4 addresses authenticated collaboration, production operations and deployment.
