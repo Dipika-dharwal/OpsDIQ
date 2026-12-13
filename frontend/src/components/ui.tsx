@@ -1,5 +1,6 @@
 import {useEffect,useRef,type ReactNode} from 'react'
 const icons={
+  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',
   moon:'M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z',
   sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5',
   recent:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',

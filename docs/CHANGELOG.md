@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 · Welcome screen
+
+- Added a Home button alongside Dashboard and Dataset. Open the logo’s welcome screen on every visit and refresh. Wait for a selection before loading data and keep the last upload available through Recent Workspace when exploring the sample.
+
 ## 2026-12-12 · AI Calculation Assistant
 
 - Added optional offline formula interpretation alongside manual calculations, with resumable review, refinement and approval.

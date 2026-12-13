@@ -23,7 +23,7 @@ Use the automated suites and the README walkthrough to assess this local release
 
 ## Experience and later scope
 
-Start new browsers on a local welcome screen with upload, recent workspace and sample options. Use progressive disclosure across upload, preview, filter panel, calculation builder, chart controls and dashboard canvas. Show counts and warnings near the affected result. Keep the optional assistant collapsible.
+Show the same welcome screen on startup, refresh, Home and logo navigation. Wait for an explicit upload, Recent Workspace or Explore Sample choice before loading data on startup. Keep Recent Workspace for uploads only. Use progressive disclosure across upload, preview, filter panel, calculation builder, chart controls and dashboard canvas. Show counts and warnings near the affected result. Keep the optional assistant collapsible.
 
 The Export button downloads visible filtered KPI cards followed by graphs as PNG, Word or Excel images without dashboard controls.
 

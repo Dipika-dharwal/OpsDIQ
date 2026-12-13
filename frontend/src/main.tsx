@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {useMemo,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Icon} from './components/ui'
 import {ThemeProvider,ThemeToggle} from './components/Theme'
@@ -131,23 +131,26 @@ function OriginalFile({profile}:{profile:Profile}){
     disabled={busy} onClick={download}>{profile.name}</button>
 }
 function App(){
-  const [home,setHome]=useState(!localStorage.getItem('ops-current'))
+  const [home,setHome]=useState(true)
+  // Older versions also saved the sample as the recent dataset.
+  const recent=localStorage.getItem('ops-demo')==='true'?null:localStorage.getItem('ops-current')
   const [initialFile,setInitialFile]=useState<File>()
   const [loading,setLoading]=useState(false)
   const [saving,setSaving]=useState(false)
   const [p,setP]=useState<Profile>(),[importing,setImporting]=useState(false),[preview,setPreview]=useState(false)
   const [error,setError]=useState(''),[sample,setSample]=useState(false)
   function useDataset(data:Profile,demo=false){
-    localStorage.setItem('ops-current',data.id)
-    localStorage.setItem('ops-demo',String(demo))
+    if(!demo){
+      localStorage.setItem('ops-current',data.id)
+      localStorage.removeItem('ops-demo')
+    }
     setHome(false);setInitialFile(undefined);setSample(demo);setP(data);setError('');setPreview(false);setImporting(false)
   }
   async function start(demo=false){
     setLoading(true);setError('')
     try{
-      const key=localStorage.getItem('ops-current')
       if(!demo){
-        if(key)useDataset(await reopen(key),localStorage.getItem('ops-demo')==='true')
+        if(recent)useDataset(await reopen(recent))
         return
       }
       const raw=await fetch('/retail.csv')
@@ -157,18 +160,18 @@ function App(){
     }catch(e){setError((e as Error).message);setHome(true)}
     finally{setLoading(false)}
   }
-  useEffect(()=>{if(localStorage.getItem('ops-current'))void start()},[])
   const importer=importing&&<Import initialFile={initialFile} close={()=>{setImporting(false);setInitialFile(undefined)}} done={useDataset}/>
   return <>
-    {home&&<Welcome recent={!!localStorage.getItem('ops-current')} busy={loading} error={error}
+    {home&&<Welcome recent={!!recent} busy={loading} error={error}
       upload={file=>{setInitialFile(file);setImporting(true)}} reopen={()=>{
-        if(p&&p.id===localStorage.getItem('ops-current'))setHome(false)
+        if(p&&p.id===recent)setHome(false)
         else void start()
-      }} sample={()=>void start(true)}/>}
+      }} sample={()=>sample?setHome(false):void start(true)}/>}
     <div hidden={home}>
     <header><div className="navigation">
       <button className="home" aria-label="OpsDIQ home" disabled={saving} onClick={()=>setHome(true)}><Brand/></button>
-      <nav>
+      <nav aria-label="Main navigation">
+        <button disabled={saving} onClick={()=>setHome(true)}><Icon name="home"/>Home</button>
         <button type="button" onClick={()=>setPreview(false)} disabled={saving} aria-pressed={!preview}><Icon name="grid"/>Dashboard</button>
         <button disabled={saving} aria-pressed={preview} onClick={()=>setPreview(true)}><Icon name="table"/>Dataset</button>
       </nav></div>
