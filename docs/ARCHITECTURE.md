@@ -1,6 +1,6 @@
 # OpsDIQ architecture
 
-Phase 0 defines boundaries. The diagrams describe the intended implementation. Each graph can be invoked independently by an application service, including through a future dedicated FastAPI route. A request can compose workflows by passing typed outputs between them. CRUD and transient UI state bypass graph orchestration.
+Phase 1 implements ingestion, analytics and chart preparation in backend/app/graphs/workflows.py. FastAPI serves the Vite build on the same loopback port. Typed graph state holds scope, dataset reference, status and counts. Per-invocation context owns transient frames. Import confirmation repeats the bounded request with the selected sheet and adjustments. The application does not persist checkpoints for this short exchange. Optional AI, version history, dashboard persistence and resumable jobs in the following diagrams are future architecture. Each graph can be invoked independently by an application service, including through a future dedicated FastAPI route. A request can compose workflows by passing typed outputs between them. CRUD and transient UI state bypass graph orchestration.
 
 ## System
 

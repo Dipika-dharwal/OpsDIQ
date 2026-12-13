@@ -1,6 +1,6 @@
 # OpsDIQ development instructions
 
-This is the primary guide for coding agents working in the standalone OpsDIQ repository. Stay within the authorized phase. Phase 0 ends at foundation review. Begin Phase 1 only on explicit owner authorization.
+This is the primary guide for coding agents working in the standalone OpsDIQ repository. Stay within the authorized phase. Phase 1 was authorized for local use. Defer Phase 2 until owner authorization.
 
 ## Before editing
 

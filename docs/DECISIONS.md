@@ -14,3 +14,17 @@ Accepted for Phase 0 on 2026-12-12. Runtime behavior remains planned.
 | 008 | Configure pytest importlib mode so graph and integration suites can use matching filenames. Use a frontend fixture module for root Playwright specs. | Unique global test filenames and a second npm installation | One frontend lock and fewer path collisions. Use the fixture module for new browser specs. |
 
 The Python lock resolves FastAPI 0.168.0, Pydantic 2.14.4, LangGraph 1.3.3, SQLite saver 3.2.0, Pandas 2.3.3, DuckDB 1.5.6, OpenPyXL 3.1.5 and PyArrow 26.0.1. The lockfiles own all exact resolutions. Review transitive dependencies before release. SQLite saver brings sqlite-vec transitively. No vector store is configured.
+
+## Phase 1 · 2026-12-12
+
+| Decision | Alternative and reason | Consequence |
+|---|---|---|
+| Serve compiled React and FastAPI together on 5173 | A separate API port 8001 would conflict with DIQ Drive. | Same-origin scope and a single start command. Rebuild the frontend after changes. |
+| Use a random browser credential with a hashed SQLite scope | Account sign-in belongs to Phase 4. | Local isolation only. Losing the browser credential removes that browser's access. |
+| Keep frames in request context and replay file selection on confirmation | Persisting temporary checkpoints would retain unapproved inputs. | Preview and publication parse twice. Immutable source bytes are retained after confirmation. |
+| Evaluate row arithmetic with Pandas and reductions through fixed DuckDB expressions | Browser computations would duplicate semantics. | Bounded queries repeat per chart. Profile before adding caches. Floating point is unsuitable for exact financial ledgers. |
+| Keep visibility on each React view and toggle by chart type | Deleting unchecked views would discard custom settings and multiple KPI cards. | Hidden views stop querying and retain their slots until removed or the workspace resets. |
+| Use a fixed set of views per dataset | Appending additional charts from the popup produced identical copies. | Visibility changes never append charts. Removing a view resets its configuration and hides it until its type is re-enabled. |
+| Download the stored upload through a session-scoped read | Rebuilding the file from the projection would lose worksheets and original formatting. | The repository checks the digest and reads up to 5 MB. The browser saves the original file without applying dashboard filters. |
+| Apply optional blank replacements during ingestion after type detection | Display-only substitutions would leave calculations and filters inconsistent. Inferring types after filling could change numeric fields to text. | The dashboard uses validated replacements. The original upload stays intact. The UI uses automatic header and type detection while the API retains overrides. |
+| Save display names as scoped catalog metadata only on explicit Save | Reimporting would reset filters, calculated fields and charts. | Column IDs and source files stay fixed. Automatic titles follow renames. Custom titles remain unchanged. Concurrent edits use the last saved profile. |

@@ -6,15 +6,17 @@
 - [x] Establish Git, directory layout, instructions, mandatory constraints and seven skills.
 - [x] Define product acceptance, boundaries, five workflow designs, data contracts and decisions.
 - [x] Resolve locks and verify Python, graph saver, data libraries, React, TypeScript and browser test harnesses.
-- [ ] Owner review and explicit authorization to start Phase 1.
+- [x] Owner review and explicit authorization to start Phase 1.
 
-## Phase 1 · Core MVP, pending authorization
+## Phase 1 · Core MVP delivered for local review
 
 1. Define scope resolution, resource limits, typed contracts and isolated storage interfaces. Start with synthetic CSV and multi-sheet XLSX fixtures.
 2. Compose independent ingestion nodes for validation, selection, schema correction, quality reporting, filter definitions and publication.
 3. Implement the analytics graph with checked arithmetic, derived field dependencies, filtering and standard reductions. Compare with hand-computed results.
 4. Implement visualization compatibility and output mapping. Connect upload, preview, dynamic filters, calculation preview and independent basic views.
 5. Run acceptance checks M1–M8 from PRODUCT_REQUIREMENTS.md. Report evidence and remaining risks.
+
+Phase 1 evidence includes tests/graph/test_phase_one.py, tests/integration/test_api.py, frontend/src/features/filters/Filters.test.tsx and tests/e2e/dashboard.spec.ts. Use the manual walkthrough in README.md for owner review.
 
 ## Later phases · deferred
 

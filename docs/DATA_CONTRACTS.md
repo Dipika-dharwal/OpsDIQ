@@ -1,6 +1,22 @@
 # Proposed contracts · v1
 
-Design only. Phase 1 will define concrete Pydantic schemas, OpenAPI and corresponding TypeScript types. Require explicit schema versions. Add optional fields compatibly. Breaking changes require a new version, migration tests and a decision record.
+Phase 1 implements the subset in backend/app/schemas/contracts.py and frontend/src/types. See /openapi.json for wire schemas. The remainder describes later phase targets.
+
+| Endpoint | Contract |
+|---|---|
+| POST /api/v1/import | Multipart file plus JSON options string. Omit sheet to discover workbook sheets. Supply sheet, header, types, labels and optional fill_blanks for review. The UI uses automatic headers and types. Set publish true to persist a new immutable dataset. |
+| GET /api/v1/datasets/{key} | Return authorized profile and bounded source preview. |
+| POST /api/v1/datasets/{key}/labels | Submit labels keyed by column ID and optional calculation_names to check for conflicts. Returns the updated profile. Names must be nonempty and unique ignoring case. Only display names change. |
+| GET /api/v1/datasets/{key}/original | Return the original upload as an attachment after session and SHA-256 checks. Return 404 for inaccessible, missing or mismatched files. |
+| POST /api/v1/datasets/{key}/query | Submit formulas and global filters with optional chart and local filters. Without a chart return the latest formula preview and count. Otherwise return verified rows and labels. |
+
+Send a random 64-character lowercase hex X-Ops-Session value. The service stores a hash. Each dataset ID denotes one immutable projection within that local scope. Errors have an error string and HTTP status. Phase 1 uses request-local results, without persistent result IDs. Dashboard revisions, AI outputs and richer error envelopes remain planned.
+
+The optional fill_blanks map uses column IDs and trimmed strings up to 1,024 characters. Empty entries leave blanks missing. Replacements apply to blank cells in retained rows after type inference and before conversion. Incompatible replacements fail validation. Column original_name preserves the parsed header for new profiles. Older profiles may omit it. Missing counts and statistics describe the edited projection. The source preview, duplicate count and original download still describe the input.
+
+## Evolution
+
+ Require explicit schema versions. Add optional fields compatibly. Breaking changes require a new version, migration tests and a decision record.
 
 ## Resource boundaries
 
