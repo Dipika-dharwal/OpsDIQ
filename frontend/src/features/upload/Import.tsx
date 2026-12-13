@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react'
+import {useRef,useState,useEffect} from 'react'
 import {Icon,Modal,Select} from '../../components/ui'
 import {upload} from '../../services/api'
 import type {Profile,Options} from '../../types'
@@ -21,7 +21,7 @@ export function ProfileView({p,options,edit}:{p:Profile,options?:Options,edit?:(
     </table></div>
   </div>
 }
-export function Import({close,done}:{close:()=>void,done:(p:Profile)=>void}){
+export function Import({close,done,initialFile}:{initialFile?:File,close:()=>void,done:(p:Profile)=>void}){
   const input=useRef<HTMLInputElement>(null)
   const [file,setFile]=useState<File>(),[sheets,setSheets]=useState<string[]>([]),[opts,setOpts]=useState<Options>({})
   const [p,setP]=useState<Profile>(),[error,setError]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false)
@@ -41,6 +41,7 @@ export function Import({close,done}:{close:()=>void,done:(p:Profile)=>void}){
     if(!f||busy)return
     setP(undefined);setFile(f);setSheets([]);setOpts({});void read(f,{})
   }
+  useEffect(()=>{if(initialFile)start(initialFile)},[initialFile])
   return <Modal title="Import dataset" close={close} wide={!!p}>
     <input hidden ref={input} type="file" accept=".csv,.xlsx" onChange={e=>{start(e.target.files?.[0]);e.target.value=''}}/>
     <button className={'drop '+(file?'compact':'')} disabled={busy} onClick={()=>input.current?.click()} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();start(e.dataTransfer.files[0])}}>

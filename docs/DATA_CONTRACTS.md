@@ -9,8 +9,13 @@ Phase 1 implements the subset in backend/app/schemas/contracts.py and frontend/s
 | POST /api/v1/datasets/{key}/labels | Submit labels keyed by column ID and optional calculation_names to check for conflicts. Returns the updated profile. Names must be nonempty and unique ignoring case. Only display names change. |
 | GET /api/v1/datasets/{key}/original | Return the original upload as an attachment after session and SHA-256 checks. Return 404 for inaccessible, missing or mismatched files. |
 | POST /api/v1/datasets/{key}/query | Submit formulas and global filters with optional chart and local filters. Without a chart return the latest formula preview and count. Otherwise return verified rows and labels. |
+| POST /api/v1/datasets/{key}/assistant | Start with requirement, ordered formulas and reserved metric_names. Return a thread, revision, status, question or proposal, validation and bounded preview. |
+| GET /api/v1/datasets/{key}/assistant/{thread} | Restore a scoped conversation. Recompute pending preview values after checking schema version. |
+| POST /api/v1/datasets/{key}/assistant/{thread} | Submit revision and action approve, refine with feedback, or cancel. Reject client formula overrides, stale approvals and replay. |
 
-Send a random 64-character lowercase hex X-Ops-Session value. The service stores a hash. Each dataset ID denotes one immutable projection within that local scope. Errors have an error string and HTTP status. Phase 1 uses request-local results, without persistent result IDs. Dashboard revisions, AI outputs and richer error envelopes remain planned.
+Each proposal carries name, kind, expression, explanation of interpreted intent, inputs, output, conditions and spec. Row specs use Formula with two numeric references. The percent operator computes 100 times the ratio. Metric specs use a KPI Chart. Only the server-held approved revision may be executed by the assistant.
+
+Send a random 64-character lowercase hex X-Ops-Session value. The service stores a hash. Each dataset ID denotes one immutable projection within that local scope. Errors have an error string and HTTP status. Phase 1 uses request-local results, without persistent result IDs. Dashboard revisions, general AI insights and richer error envelopes remain planned.
 
 The optional fill_blanks map uses column IDs and trimmed strings up to 1,024 characters. Empty entries leave blanks missing. Replacements apply to blank cells in retained rows after type inference and before conversion. Incompatible replacements fail validation. Column original_name preserves the parsed header for new profiles. Older profiles may omit it. Missing counts and statistics describe the edited projection. The source preview, duplicate count and original download still describe the input.
 
@@ -48,3 +53,7 @@ Transition from pending to running, then complete, awaiting_input, failed or can
 - Compute row arithmetic before dependent filters. Reject cycles, unknown fields, mixed grains and incompatible types. Propagate null operands. Division by zero returns null with a warning. Round for display only.
 - For future shares, divide the group metric by its recomputed total over all filtered rows before Top N, times 100. Label denominator and scope. Reject non-additive shares unless explicitly defined. Percentage change uses the previous ordered period as denominator and reports missing or zero baselines. Define timezone and tie order before date bucketing or ordered windows.
 - Example verification fixture uses quantities 2, 3 and 4 with prices 5, 4 and 2. Row products are 10, 12 and 8. Filtering products at least 10 retains two rows and a sum of 22.
+
+## Dashboard chart types
+
+The v1 chart kind now accepts `scatter`. The X field must be numeric, including numeric calculated fields. The query uses the same filtered, grouped reductions and 500-group limit as a bar chart. Each distinct numeric X has one aggregated Y. A missing coordinate omits that group with a warning, while the filtered input count still includes its rows. A nonempty input with no complete points returns a validation error. Donut Chart retains the existing `pie` wire value and validation.

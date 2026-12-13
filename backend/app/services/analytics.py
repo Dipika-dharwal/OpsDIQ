@@ -20,14 +20,16 @@ def derive(frame, fields, formulas):
             "Choose two numeric fields defined before this calculation.",
         )
         a, b = frame[f.left], frame[f.right]
-        if f.op == "/":
+        if f.op in ("/", "percent"):
             zeros = int(b.eq(0).sum())
             if zeros:
                 warnings.append(
                     f"{f.name} · {zeros} zero denominators in source, treated as missing."
                 )
             b = b.mask(b == 0)
-        value = {"+": a.add, "-": a.sub, "*": a.mul, "/": a.div}[f.op](b)
+        value = {"+": a.add, "-": a.sub, "*": a.mul, "/": a.div, "percent": a.div}[f.op](b)
+        if f.op == "percent":
+            value = value * 100
         require(not np.isinf(value).any(), "Calculation exceeds numeric range.")
         frame[f.id] = value
         fields[f.id] = Column(
@@ -96,6 +98,8 @@ def compatible(c, fields):
         return
     if c.kind != "kpi":
         require(c.x in fields, "Choose a grouping column.")
+    if c.kind == "scatter":
+        require(fields[c.x].kind == "number", "Scatter plots need a numeric X-axis.")
     if c.agg != "count":
         require(c.y in fields, "Choose a measure.")
         require(
@@ -141,6 +145,12 @@ def calculate(frame, fields, q, warnings):
         db.register("filtered", frame)
         rows = db.execute(f"SELECT {group} {reduction} FROM filtered {suffix}").fetchall()
     require(len(rows) <= 500, "Over 500 groups. Narrow the filters or choose another grouping.")
+    if c.kind == "scatter":
+        points = [row for row in rows if None not in row]
+        if len(points) < len(rows):
+            warnings.append("Groups with missing coordinates are omitted from this scatter plot.")
+        require(not len(frame) or points, "No complete coordinates. Choose another field.")
+        rows = points
     label = "Row count" if c.agg == "count" else f"{c.agg.title()} · {fields[c.y].name}"
     return Result(
         count=len(frame),

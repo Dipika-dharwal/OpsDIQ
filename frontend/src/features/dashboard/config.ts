@@ -10,8 +10,12 @@ function initial(columns:Column[],kind:Chart['kind'],index=0):Chart{
 }
 export function defaults(cols:Column[]){
   const nums=cols.filter(c=>c.kind==='number')
+  const x=nums.find((n,i)=>i>0&&n.unique<=500)??nums.find(n=>n.unique<=500)??nums[0]
+  const y=nums.find(n=>n!==x)
+  const scatter:Chart={kind:'scatter',x:x?.id,y:y?.id,agg:y?'sum':'count',local:empty(),
+    title:((y?.name??'Records')+' by '+(x?.name??'value').toLowerCase()).slice(0,100)}
   const views=[initial(cols,'kpi',nums.length),...nums.slice(0,2).map((_,i)=>initial(cols,'kpi',i)),
-    ...(['line','pie','bar','table'] as const).map(k=>initial(cols,k))]
+    ...(['line','pie','bar','table'] as const).map(k=>initial(cols,k)),scatter]
   return views.map(view=>{
     if(!views.some(other=>other!==view&&other.title===view.title))return view
     return {...view,title:(charts[view.kind]+' · '+view.title).slice(0,100)}

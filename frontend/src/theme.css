@@ -1,0 +1,53 @@
+:root{
+  color-scheme:light;
+  --surface:#fff;
+  --canvas:#F5F7FA;
+  --ink:#182235;
+  --secondary:#637087;
+  --control-line:#dce0ea;
+  --action:#6554D9;
+  --hover:#f5f5ff;
+}
+.theme-toggle{width:37px;height:37px;padding:0;color:var(--secondary)}
+header .theme-toggle{margin-right:6px}
+@media(max-width:960px){header .status{display:none}}
+@media(max-width:760px){header .theme-toggle{margin-right:0;width:34px;height:34px}}
+
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --canvas:#0e1522;
+  --surface:#182235;
+  --navy:#121c2c;
+  --ink:#f0f4fc;
+  --secondary:#b1bfd4;
+  --muted:#a7b5ca;
+  --line:#2c3a50;
+  --control-line:#394961;
+  --accent:#b3a7ff;
+  --hover:#283450;
+  --tint:#302e56;
+  --inset:#111b2c;
+}
+[data-theme=dark] :is(.kpi h3,.field summary,th){color:#d2dcef}
+[data-theme=dark] :is(h4,.welcome footer,.chart-option button svg,button.quiet){color:var(--muted)}
+[data-theme=dark] :is(.live,input:not([type=checkbox]),select,th){background:var(--inset)}
+[data-theme=dark] :is(dialog,.preview) input:not([type=checkbox]):disabled{background:#212e42;color:var(--secondary)}
+[data-theme=dark] :is(.drop,.landing-drop.over,.chart-option.focused button,button.quiet:hover,.sample,.chip,.symbol,.landing-icon){
+  background:var(--tint);color:var(--accent)
+}
+[data-theme=dark] .landing-icon{box-shadow:0 0 0 7px #242940}
+[data-theme=dark] .landing-drop{border-color:#786fb6}
+[data-theme=dark] :is(.color1,.welcome-options button:nth-child(2) .symbol){background:#143e41;color:#58daca}
+[data-theme=dark] :is(.color2,.welcome-options button:nth-child(3) .symbol){background:#433322;color:#fac87d}
+[data-theme=dark] .chart-option button:has(+input:checked) svg{color:var(--accent)}
+[data-theme=dark] button.primary:hover{background:#5644c4}
+[data-theme=dark] button.danger{color:#ffa69e}
+[data-theme=dark] :is([role=alert],.warning){background:#412f27;color:#ffd49f}
+[data-theme=dark] dialog{border:1px solid var(--control-line)}
+[data-theme=dark] dialog::backdrop{background:#050916a8}
+/* Override inline Plotly colors on screen only. Exports use the light chart palette. */
+[data-theme=dark] .plot :is(.xtick,.ytick,.g-xtitle,.g-ytitle) text{fill:#bdc9df!important}
+[data-theme=dark] .plot :is(.gridlayer,.zerolinelayer) path{stroke:#34425b!important}
+[data-theme=dark] .plot .scatterlayer .js-line{stroke:#a698ff!important}
+[data-theme=dark] .plot .barlayer .point path{fill:#9486f8!important}
+[data-theme=dark] .plot .pielayer .surface{stroke:var(--surface)!important}

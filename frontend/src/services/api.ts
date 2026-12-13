@@ -21,6 +21,9 @@ export async function downloadOriginal({id,name}:Profile){
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
+export function assistantRequest<T>(id:string,thread?:string,body?:object){
+  return request<T>('datasets/'+id+'/assistant'+(thread?'/'+encodeURIComponent(thread):''),body?JSON.stringify(body):undefined)
+}
 export function upload(file:File,options:Options){
   const body=new FormData()
   body.append('file',file);body.append('options',JSON.stringify(options))
@@ -30,6 +33,9 @@ export function renameColumns(id:string,labels:Record<string,string>,calculation
   return request<Profile>('datasets/'+id+'/labels',JSON.stringify({labels,calculation_names:calculationNames}))
 }
 export const reopen=(id:string)=>request<Profile>('datasets/'+id)
+export function queryChart({id,filters,formulas}:Analysis,chart:Chart){
+  return request<Result>('datasets/'+id+'/query',JSON.stringify({filters,formulas,chart}))
+}
 export function useQuery({id,filters,formulas}:Analysis,chart?:Chart){
   const [result,setResult]=useState<Result>()
   const [error,setError]=useState('')

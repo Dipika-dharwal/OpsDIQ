@@ -7,9 +7,9 @@ export type Options={sheet?:string,header?:number,types?:Record<string,Kind>,lab
 export type Filter={field:string,mode:Mode,values:string[]}
 export type Group={join:'and'|'or',items:Filter[]}
 export const empty=():Group=>({join:'and',items:[]})
-export type Formula={id:string,name:string,left:string,right:string,op:'+'|'-'|'*'|'/',precision:number}
-export const charts={line:'Line',bar:'Bar',pie:'Pie',kpi:'KPI',table:'Data table'}
+export type Formula={id:string,name:string,left:string,right:string,op:'+'|'-'|'*'|'/'|'percent',precision:number}
+export const charts={bar:'Bar Chart',line:'Line Chart',pie:'Donut Chart',scatter:'Scatter Plot',table:'Data Table',kpi:'KPI Card'}
 export const aggs={count:'Count rows',distinct:'Distinct count',sum:'Sum',average:'Average',min:'Minimum',max:'Maximum',median:'Median'}
 export type Chart={kind:keyof typeof charts,title:string,x?:string,y?:string,agg:keyof typeof aggs,local:Group}
 export type Result={rows:(number|string|null)[][],count:number,labels:string[],total:number,warnings:string[],precision:number,keys:string[]}
-export type Analysis={id:string,filters:Group,formulas:Formula[],columns:Column[]}
+export type Analysis={metrics?:Chart[],id:string,filters:Group,formulas:Formula[],columns:Column[]}

@@ -13,11 +13,11 @@ export function Tile({ctx,c,edit,filter,index}:{ctx:Analysis,c:Chart,edit:()=>vo
     filter({field:x.id,mode:value==null?'missing':x.control,values:value==null?[]:range?[value,value]:[value]})
   }
   const subtitle=c.kind==='table'?'Source rows':aggs[c.agg]+(c.agg!=='count'?' · '+ctx.columns.find(f=>f.id===c.y)?.name:'')
-  return <article className={'card '+c.kind}>
+  return <article className={'card '+c.kind+(ctx.metrics?.includes(c)?' approved-metric':'')}>
     <div className="tile-head">
       {metric&&<span className={'symbol color'+index%3}><Icon name={index===0?'rows':index===1?'line':'box'} size={19}/></span>}
       <h3>{c.title}</h3>
-      <button className="quiet" title="Edit view" aria-label={'Edit '+c.title} onClick={edit}><Icon name="edit" size={15}/></button>
+      {!ctx.metrics?.includes(c)&&<button className="quiet" title="Edit view" aria-label={'Edit '+c.title} onClick={edit}><Icon name="edit" size={15}/></button>}
     </div>
     {!metric&&<small>{subtitle} · {r?.count.toLocaleString()??'…'} rows {c.local.items.length?'· filtered':''}</small>}
     {error?<div role="alert">{error} <button className="link" onClick={retry}>Retry</button></div>:!r?<p className="loading" role="status">Calculating…</p>:<>

@@ -1,5 +1,7 @@
 # Implementation plan
 
+The separately authorized local calculation assistant adds an optional interpreter, scoped approval interrupts and deterministic previews. Other Phase 2 and Phase 3 work remains deferred.
+
 ## Phase 0 · Foundation delivered for review
 
 - [x] Inspect the empty standalone directory, available Python runtimes, Node availability and Chrome.
@@ -18,11 +20,15 @@
 
 Phase 1 evidence includes tests/graph/test_phase_one.py, tests/integration/test_api.py, frontend/src/features/filters/Filters.test.tsx and tests/e2e/dashboard.spec.ts. Use the manual walkthrough in README.md for owner review.
 
+## Requested addition · local graph export
+
+The dashboard exports its visible graphs to PNG, Word and Excel. Saved dashboards and version-specific exports remain deferred.
+
 ## Later phases · deferred
 
 | Phase | Scope | Exit evidence |
 |---|---|---|
-| 2 · Advanced analytics | Conditional and time calculations, advanced views, version history, saved dashboards and export | Reopen the exact version and reproduce totals, filters and export scope |
+| 2 · Advanced analytics | Conditional and time calculations, advanced views, version history, saved dashboards and version-specific export | Reopen the exact version and reproduce totals, filters and export scope |
 | 3 · AI intelligence | Optional recommendation and insight graphs, natural-language plans, structured adapters and evaluation | Deny unapproved disclosure, reject invalid references and preserve no-key parity |
 | 4 · Production readiness | Identity, multi-user authorization, observability, performance, deployment and security review | Access isolation tests, recovery drill, operational thresholds and deployment runbook |
 

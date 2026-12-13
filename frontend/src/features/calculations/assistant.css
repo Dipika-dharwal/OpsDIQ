@@ -1,0 +1,21 @@
+.calc-modes{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--canvas);border-radius:12px;margin-bottom:20px;gap:4px}
+.calc-modes button{background:transparent;font-size:12px;color:var(--secondary);border:1px solid transparent;padding:10px 4px}
+.calc-modes button[aria-pressed=true]{color:var(--accent);background:var(--surface);border-color:var(--line)}
+.assistant{overflow-wrap:anywhere}
+.assistant textarea{padding:13px;border-radius:10px;border:1px solid var(--control-line);background:var(--canvas);resize:vertical}
+.assistant h3 label{font-size:18px;font-weight:630}
+.assistant p{font-size:14px;margin-top:5px}
+.assistant .scroll{max-height:230px}
+.ai-review,.ai-history{padding:16px;border:1px solid var(--line);border-radius:12px}
+.ai-review h3{font-size:19px;margin:5px 0}
+.ai-review code,.ai-result,.ai-note{display:block;background:var(--canvas);color:var(--accent);padding:12px;border-radius:9px;white-space:pre-wrap}
+.ai-info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}
+.ai-columns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;max-height:120px;overflow:auto}
+.ai-columns span,.ai-results :is(td,th):last-child{background:var(--hover);color:var(--accent);font-weight:600}
+.ai-columns span{font-size:12px;padding:4px 8px;border-radius:6px}
+.ai-result{margin-top:10px}
+.ai-history details{margin-top:10px}
+.ai-history details div{margin:10px 0}
+.ai-review h4,.ai-history h4{color:var(--accent)}
+.tiles .kpi{order:-1}
+@media(max-width:540px){.calc-modes{grid-template-columns:1fr}.assistant .actions button{width:100%}}

@@ -13,6 +13,9 @@ dependencies = [
 [dependency-groups]
 node = ["nodejs-wheel==22.20.0"]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1", "pyyaml>=6,<7", "ruff>=0.11,<1"]
+ai = [
+    "mlx-lm>=0.29,<1",
+]
 
 [tool.uv]
 package = false

@@ -1,5 +1,13 @@
 import {useEffect,useRef,type ReactNode} from 'react'
 const icons={
+  moon:'M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5',
+  recent:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
+  arrow:'M5 12h14m-6-6 6 6-6 6',
+  sample:'M12 5l2.5 7L21 14l-6.5 2L12 23l-2.5-7L3 14l6.5-2zM5 2v6M2 5h6M19 2v5M16.5 4.5h5',
+  scatter:'M3 3v18h18M7 15h.1M10 10h.1M15 13h.1M19 5h.1M16 8h.1M8 17h.1',
+
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3',
   upload:'M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   table:'M3 4h18v16H3zM3 10h18M3 15h18M10 4v16',
@@ -14,12 +22,12 @@ const icons={
   rows:'M4 5h16v5H4zM4 14h16v5H4z',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
 }
 export function Icon({name,size=17}:{name:keyof typeof icons,size?:number}){
-  return <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]}/></svg>
+  return <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name==='scatter'?2.5:1.8} strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]}/></svg>
 }
 export function Modal({title,close,children,wide=false}:{title:string,close:()=>void,children:ReactNode,wide?:boolean}){
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{const d=ref.current!;d.showModal();return ()=>d.close()},[])
-  return <dialog ref={ref} onCancel={close} aria-label={title} className={wide?'wide':''}>
+  return <dialog ref={ref} onCancel={event=>{event.preventDefault();close()}} aria-label={title} className={wide?'wide':''}>
     <div className="flex items-center justify-between mb-5"><h2>{title}</h2><button className="quiet" onClick={close} aria-label="Close"><Icon name="close"/></button></div>
     {children}</dialog>
 }

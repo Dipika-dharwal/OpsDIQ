@@ -58,7 +58,7 @@ class Formula(Contract):
     name: Name
     left: Key
     right: Key
-    op: Literal["+", "-", "*", "/"]
+    op: Literal["+", "-", "*", "/", "percent"]
     precision: int = Field(2, ge=0, le=6)
 
 
@@ -74,7 +74,7 @@ class Filters(Contract):
 
 
 class Chart(Contract):
-    kind: Literal["bar", "line", "pie", "kpi", "table"]
+    kind: Literal["bar", "line", "pie", "scatter", "kpi", "table"]
     title: Name
     x: Key | None = None
     y: Key | None = None

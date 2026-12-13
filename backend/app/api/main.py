@@ -8,8 +8,11 @@ from urllib.parse import quote
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 from app.graphs.workflows import analytics, ingestion, run, visualization
+from app.llm.local import Interpreter, LocalModel
 from app.repositories.local import Local
+from app.schemas.assistant import Decision, Start
 from app.schemas.contracts import ImportOptions, Profile, Query, RenameColumns, Result
+from app.services.assistant import interact
 from app.services.ingest import Invalid, relabel, require
 from app.state.workflow import AnalysisJob, ImportJob
 from fastapi import Depends, FastAPI, File, Form, Header, Request, UploadFile
@@ -131,6 +134,26 @@ def query(key: str, q: Query, scope: Scope, store: Store) -> Result:
     if q.chart:
         run(visualization, job, scope, key)
     return job.result
+
+
+Model = Annotated[Interpreter, Depends(LocalModel)]
+
+
+@app.post("/api/v1/datasets/{key}/assistant")
+def start_calculation(key: str, body: Start, scope: Scope, store: Store, model: Model):
+    return interact(store, scope, key, model, start=body)
+
+
+@app.get("/api/v1/datasets/{key}/assistant/{thread}")
+def get_calculation(key: str, thread: str, scope: Scope, store: Store, model: Model):
+    return interact(store, scope, key, model, thread=thread)
+
+
+@app.post("/api/v1/datasets/{key}/assistant/{thread}")
+def decide_calculation(
+    key: str, thread: str, body: Decision, scope: Scope, store: Store, model: Model
+):
+    return interact(store, scope, key, model, thread=thread, decision=body)
 
 
 dist = ROOT / "frontend" / "dist"

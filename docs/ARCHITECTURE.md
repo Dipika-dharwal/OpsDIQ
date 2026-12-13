@@ -1,6 +1,12 @@
 # OpsDIQ architecture
 
-Phase 1 implements ingestion, analytics and chart preparation in backend/app/graphs/workflows.py. FastAPI serves the Vite build on the same loopback port. Typed graph state holds scope, dataset reference, status and counts. Per-invocation context owns transient frames. Import confirmation repeats the bounded request with the selected sheet and adjustments. The application does not persist checkpoints for this short exchange. Optional AI, version history, dashboard persistence and resumable jobs in the following diagrams are future architecture. Each graph can be invoked independently by an application service, including through a future dedicated FastAPI route. A request can compose workflows by passing typed outputs between them. CRUD and transient UI state bypass graph orchestration.
+Phase 1 implements ingestion, analytics and chart preparation in backend/app/graphs/workflows.py. FastAPI serves the Vite build on the same loopback port. Typed graph state holds scope, dataset reference, status and counts. Per-invocation context owns transient frames. Import confirmation repeats the bounded request with the selected sheet and adjustments. The application does not persist checkpoints for this short exchange. AI beyond the calculation assistant, version history, dashboard persistence and resumable jobs in the following diagrams are future architecture. Each graph can be invoked independently by an application service, including through a future dedicated FastAPI route. A request can compose workflows by passing typed outputs between them. CRUD and transient UI state bypass graph orchestration.
+
+## Calculation assistant
+
+The scoped FastAPI service injects an offline interpreter into a separate LangGraph workflow in backend/app/graphs/assistant.py. Schema retrieval validates any existing formula chain. Interpretation uses a bounded local MLX subprocess. Conditional edges select clarification or typed specification generation, validation and deterministic preview. A LangGraph interrupt waits for cancellation, clarification, revision or approval. Feedback resets approval and loops back through schema retrieval. Approval checks schema and preview consistency before invoking the existing analytics graph using the stored specification.
+
+SQLite checkpoints are keyed by session, dataset and thread. A single process serializes assistant requests. Checkpoints contain the full history and a preview digest. The service regenerates the preview on resume from the immutable projection. The model sees the original requirement and up to six recent turns. Neither row samples nor projection contents enter the model or checkpoint. The UI adds the approved definition to its existing in-memory workspace.
 
 ## System
 

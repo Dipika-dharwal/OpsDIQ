@@ -18,12 +18,29 @@ npm --version
 
 If using a matching system Node installation, omit the node group. Use the lockfiles for repeatability. The first install needs package registry access. The test fixtures run locally. For subsequent starts run `./start.sh` in the project root. Stop with Ctrl+C. Rebuild with `(cd frontend && npm run build)` after changing the client. Set OPSDIQ_PORT, OPSDIQ_DATA_DIR or OPSDIQ_MAX_UPLOAD_BYTES in your shell to customize defaults. The upload cap may only be lowered. The server binds to loopback. The example environment file is documentation and is never loaded automatically.
 
+## Appearance
+
+Use the moon or sun button on the welcome screen or workspace header to switch themes. OpsDIQ starts with the device preference and remembers your selection in this browser. Changing the theme preserves your active dashboard and filters.
+
 ## Manual walkthrough
 
-1. The first visit imports a synthetic retail sample with 384 rows. Verify 288,130 total revenue and 3,955 units. Select a channel from the legend to filter the dashboard. Reset, then select Dataset to review the active file and its column names.
+1. The first visit opens the welcome screen. Drop a file, browse for one, or choose Explore Sample to load 384 synthetic retail rows. Select the OpsDIQ logo to return here. Recent Workspace is available after an import. Returning browsers automatically reopen their active dataset. Verify 288,130 total revenue and 3,955 units. Select a channel from the legend to filter the dashboard. Reset, then select Dataset to review the active file and its column names.
 2. Choose Import data and drop a UTF-8 CSV or XLSX. Select a sheet. Header Row shows the first nonblank row and is locked. Review Original Column Name and edit Rename Column if needed. Blank cells stay blank. Choose Update profile after edits and then Use dataset. Open Dataset to compare the original and saved names side by side. For uploaded files, edit Rename Column and select Save to apply the names and return to Dashboard. Switching tabs keeps unsaved edits in Dataset until reload or a dataset switch. Discard changes restores the saved names. The sample stays read-only. Older imports without original header metadata use the first saved name as the original. Duplicate labels need unique names.
 3. In Calculation select two numeric fields and an operator. Inspect five preview values before adding a calculated field. Use the new field in a range filter or choose it as a measure via the pencil on a chart.
-4. After import, click the filename beside Import data to download the original CSV or complete Excel workbook. The download includes all original rows and sheets, regardless of filters or edits. Calculation and Add view are centered above the dashboard. In Add view, all types start checked. Uncheck one to hide all views of that type immediately. Check it again to restore the same views. When all views are hidden, the Add view link in the empty dashboard opens the same popup. KPI controls the record count and up to two numeric totals together. Remove view resets and hides an individual chart. Chart filters apply in addition to global filters. View values exposes a chart's underlying numbers.
+4. After import, click the filename beside Import data to download the original CSV or complete Excel workbook. The download includes all original rows and sheets, regardless of filters or edits. Calculation and Add view are centered above the dashboard. In Add view, select a card for a live preview. Set the fields, aggregation and title and check the views to display. Apply to dashboard commits all selected edits together. Closing without applying discards the draft. Compatible views start checked. Scatter Plot uses numeric X values and is initially hidden if all numeric fields exceed 500 distinct values. Uncheck a type to hide its views when you apply. Check it again to restore the same views. When all views are hidden, the Add view link in the empty dashboard opens the same popup. KPI controls the record count and up to two numeric totals together. Remove view resets and hides an individual chart. Chart filters apply in addition to global filters. View values exposes a chart's underlying numbers.
+
+5. Choose Export to download visible KPI cards followed by line, bar, donut and scatter charts as one PNG, a Word document or an Excel workbook. Excel places separate static chart images on a single Dashboard sheet with gridlines hidden. Filters affect the results. The files exclude controls, filter panels and tables. Show at least one KPI card or graph and wait for all visible cards and graphs to finish loading. If a graph has no data, adjust its filters or hide it before exporting.
+
+## AI Calculation Assistant
+
+Standard Calculation works with the base install. For the optional assistant on Apple Silicon, run `uv sync --locked --group node --group ai` instead of the base sync. Use a trusted local Qwen2.5-1.5B-Instruct snapshot with tokenizer, config.json and model.safetensors. The adapter looks in the default Hugging Face cache or you can export OPSDIQ_MODEL_DIR pointing to the snapshot directory before running ./start.sh. The app never downloads weights. The external provider settings are unused.
+
+Choose **Calculation → AI Calculation Assistant**. Name the inputs and operation, for example “Multiply Quantity by Price and call it Gross” on a sheet with those columns. Select **Generate Formula**. Check operand order, assumptions and highlighted results on up to five source rows before filters. Choose **Refine Calculation** to change the proposal or **Approve & Apply** to use it. Check the preview carefully because a small language model can misunderstand requests.
+
+- Row fields combine two numeric columns with addition, subtraction, multiplication, division or percentage ratio. Missing inputs and zero denominators leave blanks. Use the fields in filters, charts and further calculations.
+- Metrics support sum, average, median, minimum, maximum, distinct count and row count. The preview aggregates only the sample. Approved KPIs respond to dashboard filters and are available as chart presets. A metric has no individual row values to filter.
+- Ask for one operation at a time. Conditions, date arithmetic, constants and compound expressions are unsupported. For very wide schemas or long conversations the local model can reach its context limit.
+- Only the request, recent conversation, field definitions and supported operations go to the offline model. Keep sensitive values out of prompts. The app stores requests, proposals, feedback and preview fingerprints in assistant.sqlite in the data directory. Closing the dialog preserves a pending review for the same browser and dataset. Cancel calculation deletes that thread. Completed checkpoints remain on disk. Applied calculations follow the usual dashboard reload rules.
 
 ## Local data and limits
 
@@ -60,7 +77,7 @@ OpsDIQ/
     api/ core/ schemas/ validators/ Transport, composition, contracts and validation
     graphs/ nodes/ state/           Workflow orchestration
     services/ tools/ repositories/  Domain services, tools and infrastructure adapters
-    prompts/ llm/                   Reserved for optional provider integration
+    prompts/ llm/                   Prompt resources and optional offline model adapter
   frontend/src/
     components/ hooks/ services/ types/
     features/upload/ filters/ calculations/ dashboard/

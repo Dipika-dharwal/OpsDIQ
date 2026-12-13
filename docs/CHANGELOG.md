@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 · AI Calculation Assistant
+
+- Added optional offline formula interpretation alongside manual calculations, with resumable review, refinement and approval.
+- Added percentage ratios and reusable filter-aware KPI metrics. Preview and execution use the existing analytical engine.
+
 ## 2026-12-12 · Phase 0
 
 - Initialized the standalone repository structure and local data exclusions.
@@ -13,7 +18,7 @@
 - Added the local FastAPI service, three independent LangGraph workflows and SQLite-backed file catalog.
 - Added reviewed CSV and workbook ingestion, schema overrides, filters, seven reductions and four arithmetic operations.
 - Added the React workspace, five independent view types, sample data and automated browser and calculation checks.
-- Display the active upload beside Import data, center the dashboard actions and toggle visual types immediately in Add view.
+- Display the active upload beside Import data, center the dashboard actions and toggle visual types in Add view.
 - Removed the popup copy buttons. Repeated toggles reuse existing views, and chart types distinguish matching default titles.
 - Linked Add view in the empty dashboard message to the existing view picker.
 - Made the active filename a download control for the original CSV or full workbook with session and integrity checks.
@@ -24,3 +29,16 @@
 - Updated the Load sample confirmation to describe resetting the dashboard to the default sample.
 - Added editable column names for uploads on Dataset. Save applies edits to the dashboard. Discard changes restores saved names. Switching tabs alone keeps edits pending.
 - Dashboard persistence, advanced analytics, provider calls and production authentication remain deferred.
+
+## Dashboard graph export
+
+- Added local PNG, Word and Excel downloads for visible, filtered line, bar and pie charts. Exports omit interface controls, hidden charts and data tables.
+
+## Workspace and chart builder
+
+- Applied the OpsDIQ Operational Intelligence identity with local Inter, navy navigation, responsive controls and updated chart colors.
+- Added first-visit file drop, Browse Files, Recent Workspace and Explore Sample using the existing import and reopen flow.
+- Added six visual chart cards, shared configuration and live previews. Numeric scatter plots use the existing filtered aggregation and graph export paths.
+- Replaced Done with a single Apply to dashboard action for chart selections and edits. Closing the popup cancels the draft.
+- Added light and dark modes with a browser-local preference and updated the Load sample reset confirmation.
+- Included visible KPI calculations above graphs in PNG, Word and Excel exports. Dashboards with only KPIs visible can also be exported.

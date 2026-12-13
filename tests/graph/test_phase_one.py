@@ -167,3 +167,17 @@ def test_invalid_fill_not_published(tmp_path, fills):
     with pytest.raises(Invalid):
         run(ingestion, job, "local")
     assert not list((tmp_path / "uploads").iterdir())
+
+
+def test_scatter_grouping_and_missing_coordinates(tmp_path):
+    job = ImportJob(
+        Local(tmp_path), "xy.csv", b"X,Y,Area\n2,9,A\n2,3,B\n5,4,C\n,9,A\n6,,B",
+        ImportOptions(publish=True),
+    )
+    dataset = (job.catalog, run(ingestion, job, "local")["dataset"])
+    chart = dict(CHART, kind="scatter", x="c0", agg="average")
+    result = execute(dataset, formulas=[FORMULA], chart=chart)
+    assert result.rows == [[2, 12], [5, 20]]
+    assert result.count == 5 and "missing coordinates" in result.warnings[0]
+    with pytest.raises(Invalid, match="numeric X"):
+        execute(dataset, chart=dict(chart, x="c2", y="c1"))
