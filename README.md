@@ -2,6 +2,8 @@
 
 Standalone local analytics workspace · Phase 1. Open [OpsDIQ](http://127.0.0.1:5173/) after starting the local server. FastAPI serves the compiled React client and API on the same port. No LLM key is used.
 
+[How I built OpsDIQ with Codex](docs/PROMPT_JOURNAL.md) · [Reviewer guide](docs/OpsDIQ_Reviewer_Guide.md)
+
 ## Local setup
 
 Use Git, uv, Python 3.12 and Google Chrome. Verified on Apple Silicon with uv 0.13.13 and Python 3.12.16. The optional node dependency group supplies Node 22.20.0 and npm 10.9.3 inside the project virtual environment. No global Node install, cloud account or API key is required. Run these commands from the repository root in a POSIX shell.
